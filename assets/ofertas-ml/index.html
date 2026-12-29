@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cazador de Ofertas</title>
+  <meta name="description" content="Herramienta personal de solo lectura que sigue precios en Mercado Libre Uruguay y avisa cuando un producto baja.">
+  <link rel="icon" type="image/png" href="icono.png">
+  <style>
+    @font-face { font-family: Satoshi; src: url(Satoshi-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Satoshi; src: url(Satoshi-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: Satoshi; src: url(Satoshi-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    :root { color-scheme: dark; --bg: #141416; --line: #2f3035; --text: #f4f3f0; --muted: #a3a7ad; --accent: #ff7a26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 Satoshi, system-ui, sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 72px; }
+    header { display: grid; grid-template-columns: 72px 1fr; gap: 24px; align-items: start; }
+    header img { width: 72px; height: 72px; display: block; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+    .intro { margin: 14px 0 0; max-width: 58ch; font-size: 1.1875rem; color: var(--muted); text-wrap: pretty; }
+    figure { margin: 44px 0 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--muted); }
+    section { display: grid; grid-template-columns: 260px 1fr; gap: 16px 40px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+    h2 { margin: 0; font-size: 1.375rem; line-height: 1.3; }
+    section > div { max-width: 64ch; }
+    p { margin: 0 0 14px; }
+    ol, ul { margin: 0; padding-left: 1.25em; }
+    li { margin-bottom: 10px; padding-left: 4px; }
+    li::marker { color: var(--accent); font-weight: 700; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      main { padding: 32px 18px 48px; }
+      header { grid-template-columns: 1fr; gap: 18px; }
+      header img { width: 56px; height: 56px; }
+      section { grid-template-columns: 1fr; margin-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icono.png" alt="" width="72" height="72">
+    <div>
+      <h1>Cazador de Ofertas</h1>
+      <p class="intro">Una herramienta personal que sigue los productos más vendidos de Mercado Libre Uruguay y me avisa cuando uno baja de precio de verdad. Solo lee, no publica ni modifica nada.</p>
+    </div>
+  </header>
+
+  <figure>
+    <picture>
+      <source media="(max-width: 720px)" srcset="captura-celular.png" width="478" height="625">
+      <img src="captura.png" width="1360" height="820" alt="Pantalla de la app: una lista de ofertas y el detalle de unos auriculares de ejemplo, con el gráfico de su precio en los últimos 60 días y la baja marcada.">
+    </picture>
+    <figcaption>La app de escritorio, con datos de ejemplo. Los productos y precios de la imagen no son reales.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <div>
+      <ol>
+        <li>Consulta por la API oficial los más vendidos de las categorías que sigo, y el precio de cada producto.</li>
+        <li>Guarda ese precio para armar el historial.</li>
+        <li>Compara el precio de hoy con la mediana de los últimos 30 días, o con lo que cobran otros vendedores por el mismo producto.</li>
+        <li>Si la baja es del 30 % o más, me manda un aviso por Telegram con el link a la publicación.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qué datos usa</h2>
+    <div>
+      <p>Lee rankings de más vendidos, títulos, fotos, precios y el vendedor y estado de cada oferta, para comparar productos equivalentes.</p>
+      <ul>
+        <li>No publica, no edita y no compra.</li>
+        <li>No lee mensajes, ventas ni datos de compradores.</li>
+        <li>No comparte ni vende la información.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quién la usa</h2>
+    <div>
+      <p>Una sola persona, para sus propias compras. No es un servicio ni está a la venta.</p>
+      <p>Está en desarrollo. Va a funcionar con datos reales cuando tenga acceso a la API.</p>
+    </div>
+  </section>
+
+  <footer>Proyecto personal independiente, sin relación con Mercado Libre.</footer>
+</main>
+</body>
+</html>
